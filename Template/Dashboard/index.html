@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Employees List{% endblock %}
+{% block content %}
+
+  <div class="container text-center mt-5">
+    <h3 class="mb-4">Welcome to Admin!</h3>
+
+    <div class="row justify-content-center g-4">
+      
+      <div class="col-md-3 bg-light col-sm-6">
+        <div class="card shadow-sm border-0 p-4">
+          <div class="d-flex flex-column align-items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" height="54px" viewBox="0 -960 960 960" width="54px" fill="#5985E1"><path d="M680-80q-83 0-141.5-58.5T480-280q0-83 58.5-141.5T680-480q83 0 141.5 58.5T880-280q0 83-58.5 141.5T680-80Zm-200 0q-139-35-229.5-159.5T160-516v-244l320-120 320 120v227q-26-13-58.5-20t-61.5-7q-116 0-198 82t-82 198q0 62 23.5 112T483-81q-1 0-1.5.5t-1.5.5Zm200-200q25 0 42.5-17.5T740-340q0-25-17.5-42.5T680-400q-25 0-42.5 17.5T620-340q0 25 17.5 42.5T680-280Zm0 120q31 0 57-14.5t42-38.5q-22-13-47-20t-52-7q-27 0-52 7t-47 20q16 24 42 38.5t57 14.5Z"/></svg>
+            <h5 class="mb-1">Managers</h5>
+            <h6 class="fw-bold">{{dashboard.manager_count}}</h6>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 bg-light col-sm-6">
+        <div class="card shadow-sm border-0 p-4">
+          <div class="d-flex flex-column align-items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" height="54px" viewBox="0 -960 960 960" width="54px" fill="#0d6efd"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg>
+            <h5 class="mb-1">Employee</h5>
+            <h6 class="fw-bold">{{dashboard.employee_count}}</h6>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3 bg-light col-sm-6">
+        <div class="card shadow-sm border-0 p-4">
+          <div class="d-flex flex-column align-items-center">
+             <svg xmlns="http://www.w3.org/2000/svg" height="54px" viewBox="0 -960 960 960" width="54px" fill="#F19E39"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm80-160h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm200-190q13 0 21.5-8.5T510-820q0-13-8.5-21.5T480-850q-13 0-21.5 8.5T450-820q0 13 8.5 21.5T480-790Z"/></svg>
+            <h5 class="mb-1">Task</h5>
+            <h6 class="fw-bold">{{dashboard.task_count}}</h6>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Add Employee{% endblock %}
+{% block content %}
+   <div>
+       <h3 class="text-primary mt-4">Add Employee</h3>
+       <form method="post">
+        {% csrf_token %}
+        {% load static %}
+        <div class="row row-cols-md-2 row- gy-3 mt-3">
+            <div class="form-group">
+                <label for="FullName" class="form-label">FullName</label>
+                <input type="text" class="form-control shadow-sm" id="FullName" name="FullName" placeholder="Enter FullName" required>
+            </div>
+            
+             <div class="form-group">
+                <label for="Department" class="form-label">Department</label>
+                <select  class="form-select shadow-sm" id="Department" name="Department" required>
+                    <option value="">Select Department</option>
+                    <option value="Software Development">Software Development</option>
+                    <option value="Quality Assurance">Quality Assurance</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="System Administration">System Administration</option>
+                    <option value="DevOps">DevOps</option>
+                    <option value="Network Administration">Network Administration</option>
+                    <option value="Database Administration">Database Administration</option>
+                    <option value="Help Desk/User Support">Help Desk/User Support</option>
+                </select>
+            
+            </div>
+             <div class="form-group">
+                <label for="Email" class="form-label">Email</label>
+                <input type="email" class="form-control shadow-sm" id="Email" name="Email" placeholder="Enter Email" required>
+            </div>
+             <div class="form-group">
+                <label for="Password" class="form-label">Password</label>
+                <input type="password" class="form-control shadow-sm" id="Password" name="Password" placeholder="Enter Password" required>
+            </div>
+             <div class="form-group">
+                <label for="FullName" class="form-label">Phone</label>
+                <input type="number" class="form-control shadow-sm" id="Phone" name="Phone" placeholder="Enter Phone" required>
+            </div>
+             <div class="form-group">
+                <label for="Manager_id" class="form-label">Manager</label>
+                <select class="form-select shadow-sm" name="Manager_id" id="Manager_id">
+                    <option value="">Select Managers</option>
+                    {% for manager in managers %}
+                        <option value="{{manager.Manager_id}}">{{manager.FullName}}</option>
+                    {% endfor %}
+                </select>
+                
+            </div>
+        </div>
+        <button class="btn btn-success mt-4 rounded-4 ps-3 pe-3 bg-gradient">Register</button>
+        <a href="/employees" class="ms-3 btn btn-light mt-4 rounded-4 ps-3 pe-3">Back</a>
+       </form>
+   </div>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Add Task{% endblock %}
+{% block content %}
+   <div>
+       <h3 class="text-primary mt-4">Add Task</h3>
+       <form method="post">
+        {% csrf_token %}
+        {% load static %}
+        <div class="row row-cols-md-2 row-cols-sm-1 gy-4 mt-3">
+            <div class="form-group">
+                <label for="TaskName" class="form-label">TaskName</label>
+                <input type="text" class="form-control shadow-sm" id="TaskName" name="TaskName" placeholder="Enter TaskName" required>
+            </div>
+            
+             <div class="form-group">
+                <label for="Description" class="form-label">Description</label>
+                <textarea  class="form-control shadow-sm" id="Description" name="Description" placeholder="Enter Description" required></textarea>
+            </div>
+
+             <div class="form-group">
+                <label for="Priority" class="form-label">Priority</label>
+                <select class="form-select shadow-sm" id="Priority" name="Priority" required>
+                    <option value="">Select Priority</option>
+                    <option value="High">High</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+
+             <div class="form-group">
+                <label for="AssignedDate" class="form-label">AssignedDate</label>
+                <input type="date" class="form-control shadow-sm" id="AssignedDate" name="AssignedDate" required>
+            </div>
+
+             <div class="form-group">
+                <label for="Deadline" class="form-label">Deadline</label>
+                <input type="date" class="form-control shadow-sm" id="Deadline" name="Deadline" required>
+            </div>
+
+             <div class="form-group">
+                <label for="Status" class="form-label">Status</label>
+                <select class="form-select shadow-sm" id="Status" name="Status" required>
+                    <option value="">Select Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+
+             <div class="form-group">
+                <label for="Employee_id" class="form-label">Employee</label>
+                <select class="form-select shadow-sm" name="Employee_id" id="Employee_id">
+                    <option value="">Select Employee</option>
+                    {% for employee in employees %}
+                        <option value="{{employee.Employee_id}}">{{employee.FullName}}</option>
+                    {% endfor %}
+                </select>
+                
+            </div>
+        </div>
+        <button class="btn btn-success mt-4 rounded-4 ps-3 pe-3 bg-gradient">Register</button>
+        <a href="/task" class="ms-3 btn btn-light mt-4 rounded-4 ps-3 pe-3">Back</a>
+       </form>
+   </div>
+{% endblock %}
